@@ -131,7 +131,7 @@ svg{display:block;max-width:100%}
 .old .tiles i{flex:1;border:4px outset #888;background:#ff0}
 .old .tiles i:nth-child(2){background:#f80}.old .tiles i:nth-child(3){background:#0cf}
 .old small{font:calc(var(--u)*1.5) "Times New Roman",serif;margin-top:calc(var(--u)*1.2)}
-.new{clip-path:polygon(0 0,0 0,0 100%)}
+.new{clip-path:polygon(100% 0,100% 0,100% 100%)}
 /* new: florist (light) */
 .fi{background:#f3f7ef;color:#12372a}
 .fi-nav{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*2.4) calc(var(--u)*4)}
@@ -408,7 +408,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
     <div class="sec-head rv">
       <span class="kicker">Il confronto</span>
       <h2 class="h2">Lo stesso sito, prima e <span class="mk">dopo i lavori</span></h2>
-      <p class="lede">Trascina il rullo: la vernice fresca copre il vecchio sito. Gli esempi sono attività inventate, fatte per mostrarti cosa cambia.</p>
+      <p class="lede">Trascina il rullo da destra a sinistra: la vernice fresca copre il vecchio sito. Gli esempi sono attività inventate, fatte per mostrarti cosa cambia.</p>
     </div>
     <div class="tabs rv" role="tablist" aria-label="Esempi">
       <button class="tab" role="tab" aria-selected="true" data-set="fi">Fioreria</button>
@@ -417,7 +417,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
     <div class="browser rv">
       <div class="browser__bar"><i></i><i></i><i></i><span id="url">www.fioreriamargherita.it</span></div>
       <div class="compare" id="compare">
-        <span class="mtag a">Dopo</span><span class="mtag b">Prima</span>
+        <span class="mtag a">Prima</span><span class="mtag b">Dopo</span>
 
         <div class="set" data-set="fi">
           <div class="pane old">
@@ -458,7 +458,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
           <polyline id="edgeB" stroke="rgba(255,255,255,.6)" stroke-width="1.6" vector-effect="non-scaling-stroke" points=""/>
         </svg>
         <div class="roller" id="roller" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="2"/><path d="M18 6h2.5a1.500 1.500 0 0 1 1.500 1.500v3a1.500 1.500 0 0 1-1.500 1.500H12v3M10.500 15h3v6h-3z"/></svg></div>
-        <input type="range" min="0" max="100" value="0" id="crange" aria-label="Trascina per coprire il vecchio sito con quello nuovo">
+        <input type="range" min="0" max="100" value="100" id="crange" aria-label="Trascina per coprire il vecchio sito con quello nuovo">
       </div>
     </div>
     <p class="cmp-note rv">Il rullo parte da solo: prendilo e trascinalo dove vuoi.</p>
@@ -721,7 +721,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
     const cmp=$('compare'),range=$('crange'),roller=$('roller');
     const eA=$('edgeA'),eB=$('edgeB');
     const news=()=>[...cmp.querySelectorAll('.set:not([hidden]) .new')];
-    let pos=0,clock=0,auto=true,running=false,last=0,started=false;
+    let pos=100,clock=0,auto=true,running=false,last=0,started=false;
     const drips=[{y:22,w:2.4,l:3},{y:51,w:3,l:3.8},{y:79,w:2.2,l:2.6}];
     const sm=p=>clamp(p/8,0,1)*clamp((100-p)/8,0,1);
     function build(){
@@ -735,12 +735,13 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
     }
     function apply(){
       const a=build();
-      if(pos>=99.8){news().forEach(n=>n.style.clipPath='none');eA.setAttribute('points','');eB.setAttribute('points','')}
+      if(pos<=.2){news().forEach(n=>n.style.clipPath='none');eA.setAttribute('points','');eB.setAttribute('points','')}
+      else if(pos>=99.8){news().forEach(n=>n.style.clipPath='polygon(100% 0,100% 0,100% 100%)');eA.setAttribute('points','');eB.setAttribute('points','')}
       else{
-        const poly='polygon(0 0,'+a.map(q=>q[0].toFixed(2)+'% '+q[1]+'%').join(',')+',0 100%)';
+        const poly='polygon(100% 0,'+a.map(q=>q[0].toFixed(2)+'% '+q[1]+'%').join(',')+',100% 100%)';
         news().forEach(n=>n.style.clipPath=poly);
         eA.setAttribute('points',a.map(q=>q[0].toFixed(2)+','+q[1]).join(' '));
-        eB.setAttribute('points',a.map(q=>(q[0]-.5).toFixed(2)+','+q[1]).join(' '));
+        eB.setAttribute('points',a.map(q=>(q[0]+.5).toFixed(2)+','+q[1]).join(' '));
       }
       roller.style.left=pos+'%';
       roller.style.opacity=pos<=.2||pos>=99.8?0:1;
@@ -754,9 +755,9 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
     const io=new IntersectionObserver(es=>es.forEach(e=>{
       if(e.isIntersecting){
         if(!running){running=true;last=0;requestAnimationFrame(loop)}
-        if(reduce){pos=55;apply()}
+        if(reduce){pos=45;apply()}
         else if(auto&&!started){started=true;const t0=performance.now(),D=2600;
-          (function f(now){if(!auto)return;const t=clamp((now-t0)/D,0,1);pos=58*outCubic(t);if(t<1)requestAnimationFrame(f)})(t0)}
+          (function f(now){if(!auto)return;const t=clamp((now-t0)/D,0,1);pos=100-58*outCubic(t);if(t<1)requestAnimationFrame(f)})(t0)}
       }else running=false;
     }),{threshold:.3});
     io.observe(cmp);
@@ -768,7 +769,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
       document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===tb));
       cmp.querySelectorAll('.set').forEach(s=>s.hidden=s.dataset.set!==tb.dataset.set);
       $('url').textContent=urls[tb.dataset.set];
-      document.querySelectorAll('.set .new').forEach(n=>n.style.clipPath='polygon(0 0,0 0,0 100%)');
+      document.querySelectorAll('.set .new').forEach(n=>n.style.clipPath='polygon(100% 0,100% 0,100% 100%)');
       apply();
     }));
   })();
