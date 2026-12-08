@@ -2,7 +2,15 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ristruttura">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Ristruttura il tuo sito – siti web rifatti da zero</title>
 <meta name="description" content="Rifacciamo il tuo sito web da zero a partire da 199 euro. Prima vedi la demo della nuova home, poi decidi.">
 <meta name="theme-color" content="#0a1420">
@@ -27,15 +35,17 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{background:var(--ink);color:var(--paper);font-family:var(--f-text);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:calc(84px + env(safe-area-inset-top));-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:var(--ink);color:var(--paper);font-family:var(--f-text);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;overflow-x:clip;-webkit-touch-callout:none}
+a,button,.tab,.chk,.acc__q,label,summary{touch-action:manipulation}
+img,svg{-webkit-user-drag:none}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ul{list-style:none}
 svg{display:block;max-width:100%}
 ::selection{background:var(--accent);color:var(--ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-.container{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+.container{max-width:var(--maxw);margin-inline:auto;padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
 
 /* type */
 .kicker{display:inline-flex;align-items:center;gap:12px;font:600 15px/1 var(--f-text);color:var(--muted);margin-bottom:22px}
@@ -56,19 +66,20 @@ svg{display:block;max-width:100%}
 .btn:hover svg{transform:translateX(3px)}
 .btn:active{transform:translateY(3px);border-bottom-width:1px}
 .btn--primary{background:var(--accent);color:var(--ink)}
-.btn--primary:hover{background:var(--accent-2)}
+.btn--primary:active{background:var(--accent-2)}
+@media (hover:hover){.btn--primary:hover{background:var(--accent-2)}}
 .btn--dark{background:var(--ink);color:var(--paper)}
-.btn--dark:hover{background:var(--ink-3)}
+@media (hover:hover){.btn--dark:hover{background:var(--ink-3)}}
 .btn--lg{height:60px;padding:0 32px;font-size:17px}
 .btn--sm{height:44px;padding:0 20px;font-size:15px}
 .btn--block{width:100%}
-.link{font-weight:600;border-bottom:2px solid var(--accent);padding-bottom:2px}
-.link:hover{background:var(--accent);color:var(--ink)}
+.link{font-weight:600;border-bottom:2px solid var(--accent);padding:12px 0 2px;display:inline-block}
+@media (hover:hover){.link:hover{background:var(--accent);color:var(--ink)}}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:60;background:rgba(10,20,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:60;background:rgba(10,20,32,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .nav__inner{height:70px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
-.logo{display:flex;align-items:center;gap:11px;white-space:nowrap;justify-self:start}
+.logo{display:flex;align-items:center;gap:11px;white-space:nowrap;justify-self:start;min-height:44px}
 .logo__mark{width:36px;height:36px;border-radius:6px;background:var(--accent);display:grid;place-items:center}
 .logo__mark svg{width:23px;height:23px}
 .logo b{font:800 18px/1 var(--f-display);letter-spacing:-.01em}
@@ -112,7 +123,7 @@ svg{display:block;max-width:100%}
 
 /* compare */
 .tabs{display:inline-flex;background:var(--paper-2);border-radius:8px;padding:4px;gap:2px;margin-bottom:26px}
-.tab{padding:11px 20px;border-radius:6px;font:600 15px/1 var(--f-text);color:rgba(10,20,32,.62);transition:background .2s,color .2s}
+.tab{padding:13px 20px;min-height:44px;border-radius:6px;font:600 15px/1 var(--f-text);color:rgba(10,20,32,.62);transition:background .2s,color .2s}
 .tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
 .browser{border-radius:12px;background:#142437;box-shadow:0 40px 80px -30px rgba(10,20,32,.55);overflow:hidden}
 .browser__bar{display:flex;align-items:center;gap:8px;padding:13px 16px}
@@ -209,14 +220,14 @@ svg{display:block;max-width:100%}
 .edge polyline{fill:none;stroke-linejoin:round}
 .roller{position:absolute;top:50%;left:0;z-index:5;width:calc(var(--u)*7);height:calc(var(--u)*7);margin:calc(var(--u)*-3.5) 0 0 calc(var(--u)*-3.5);border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 8px 28px rgba(10,20,32,.45);pointer-events:none}
 .roller svg{width:55%;height:55%;color:var(--ink)}
-.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:7;margin:0}
+.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:7;margin:0;touch-action:pan-y;-webkit-appearance:none;appearance:none}
 .compare:focus-within{outline:3px solid var(--accent);outline-offset:-3px}
 .cmp-note{margin-top:18px;font-size:15px;color:var(--muted-dark)}
 
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 .cell{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:22px;min-height:300px;overflow:hidden;transition:border-color .3s,transform .4s cubic-bezier(.16,1,.3,1)}
-.cell:hover{border-color:rgba(255,198,26,.55);transform:translateY(-3px)}
+@media (hover:hover){.cell:hover{border-color:rgba(255,198,26,.55);transform:translateY(-3px)}}
 .cell.w3{grid-column:span 3}.cell.w2{grid-column:span 2}.cell.w4{grid-column:span 4}
 .cell h3{font:800 23px/1.1 var(--f-display);letter-spacing:-.015em}
 .cell p{color:var(--muted);font-size:15.5px;margin-top:8px;max-width:44ch}
@@ -396,11 +407,17 @@ svg{display:block;max-width:100%}
 .ok h3{font:800 30px/1.1 var(--f-display);color:var(--accent);margin-bottom:10px}
 @keyframes pop{from{opacity:0;transform:scale(.96)}}
 
-footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52px}
+footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 calc(52px + env(safe-area-inset-bottom))}
 .foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
 .foot p{color:var(--muted);max-width:34ch;margin-top:14px;font-size:15px}
 .foot nav{display:flex;gap:12px 28px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
-.foot nav a:hover{color:var(--paper)}
+.foot nav a{padding:12px 0;display:inline-block}
+@media (hover:hover){.foot nav a:hover{color:var(--paper)}}
+
+/* sticky call to action (phones) */
+.btn.mcta{width:auto}
+.mcta{display:none;position:fixed;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;transform:translateY(160%);transition:transform .45s cubic-bezier(.16,1,.3,1);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.mcta.on{transform:none}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
@@ -410,11 +427,12 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
 @media (max-width:900px){
   .nav__inner{grid-template-columns:1fr auto}
   .nav__links{display:none}
-  .hero{display:block;min-height:0}
-  .stage{position:relative;inset:auto;aspect-ratio:1/1.02}
-  .stage::after{background:linear-gradient(180deg,rgba(10,20,32,0) 70%,var(--ink) 100%),radial-gradient(90% 90% at 50% 50%,transparent 55%,rgba(10,20,32,.8))}
+  .hero{display:flex;flex-direction:column;min-height:0}
+  .hero__inner{order:1;padding-block:34px 8px}
+  .stage{order:2;position:relative;inset:auto;aspect-ratio:1/1;margin-top:-4px;margin-bottom:-2px}
+  .stage::after{background:linear-gradient(180deg,var(--ink) 0,rgba(10,20,32,0) 18%,rgba(10,20,32,0) 80%,var(--ink) 100%),radial-gradient(90% 90% at 50% 50%,transparent 55%,rgba(10,20,32,.75))}
   .poster{left:50%;transform:translate(-50%,-50%) rotate(3deg);width:78%}
-  .hero__inner{padding-block:12px 64px}
+  .mcta{display:inline-flex}
   .hero__body{max-width:none;margin:0}
   .h1{font-size:clamp(2.6rem,11vw,4.2rem)}
   .panel,.price,.contact{grid-template-columns:1fr}
@@ -423,8 +441,37 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
   .stp__ln{left:22px;top:24px}
   .stp__v{grid-column:2}
 }
+@media (max-width:900px) and (orientation:landscape){
+  .stage{aspect-ratio:16/8}
+  .h1{font-size:clamp(2.2rem,7vw,3.4rem)}
+  .hero__inner{padding-block:24px 4px}
+}
+@media (max-width:380px){.nw{display:none}}
+@media (max-width:360px){
+  .nav__inner{gap:10px;grid-template-columns:minmax(0,1fr) auto}
+  .logo{gap:8px}
+  .logo b{font-size:12.5px;letter-spacing:-.02em}
+  .logo__mark{width:30px;height:30px}
+  .btn--sm{padding:0 10px;font-size:13px}
+  .h1{font-size:2.5rem}
+}
 @media (max-width:700px){
-  body{font-size:16.5px}
+  body{font-size:16.5px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .nav__inner{height:62px}
+  .logo b{font-size:15.5px}
+  .logo{gap:9px}
+  .btn--sm{height:44px;padding:0 16px}
+  .sec{padding-top:calc(var(--cut) + 44px)}
+  .h2{font-size:clamp(1.9rem,8.4vw,2.5rem)}
+  .tabs{display:flex;width:100%}.tab{flex:1;text-align:center;padding:13px 8px}
+  .panel{padding:24px 18px}
+  .chk{padding:15px 0}
+  .acc__q{font-size:19px;padding:20px 0}
+  .acc__a p{padding-right:8px}
+  .form{padding:22px 18px}
+  .plate{padding:24px 24px 28px}
+  .stp{gap:14px 16px}
+  .stp__v{height:170px}
   .bento{grid-template-columns:1fr}
   .cell.w4,.cell.w3,.cell.w2{grid-column:auto}
   .compare{aspect-ratio:4/5;--u:2cqw}
@@ -437,7 +484,6 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
   .nw-prod:nth-child(n+3){display:none}
   .btn--lg{width:100%}
   .hero__ctas{gap:18px}
-  .logo b{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -469,7 +515,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
       <a href="#prezzo">Prezzo</a>
       <a href="#domande">Domande</a>
     </nav>
-    <a class="btn btn--primary btn--sm" href="#demo">Demo gratuita</a>
+    <a class="btn btn--primary btn--sm" href="#demo">Demo<span class="nw"> gratuita</span></a>
   </div>
 </header>
 
@@ -795,9 +841,9 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
     </div>
     <div class="rv" style="--d:.1s">
       <form class="form" id="form" novalidate>
-        <div class="fld"><label for="f-url">Indirizzo del tuo sito</label><input id="f-url" name="url" type="text" placeholder="www.iltuosito.it" required><span class="msg">Inserisci l’indirizzo del tuo sito.</span></div>
-        <div class="fld"><label for="f-nome">Nome dell’attività</label><input id="f-nome" name="nome" type="text" autocomplete="organization" required><span class="msg">Inserisci il nome della tua attività.</span></div>
-        <div class="fld"><label for="f-contatto">Email o telefono</label><input id="f-contatto" name="contatto" type="text" autocomplete="email" required><span class="msg">Inserisci un’email o un numero di telefono.</span></div>
+        <div class="fld"><label for="f-url">Indirizzo del tuo sito</label><input id="f-url" name="url" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="www.iltuosito.it" required><span class="msg">Inserisci l’indirizzo del tuo sito.</span></div>
+        <div class="fld"><label for="f-nome">Nome dell’attività</label><input id="f-nome" name="nome" type="text" autocomplete="organization" enterkeyhint="next" required><span class="msg">Inserisci il nome della tua attività.</span></div>
+        <div class="fld"><label for="f-contatto">Email o telefono</label><input id="f-contatto" name="contatto" type="text" inputmode="email" autocapitalize="none" autocorrect="off" enterkeyhint="send" autocomplete="email" required><span class="msg">Inserisci un’email o un numero di telefono.</span></div>
         <div class="fld"><label for="f-note">Cosa non ti piace del sito attuale? (facoltativo)</label><textarea id="f-note" name="note" rows="3"></textarea></div>
         <button class="btn btn--primary btn--lg btn--block" type="submit">Invia la richiesta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
@@ -818,6 +864,8 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
   </div>
 </footer>
 
+<a class="btn btn--primary btn--lg mcta" id="mcta" href="#demo">Chiedi la demo gratuita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="hero3d.js"></script>
 <script>
@@ -831,6 +879,16 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
   let hero=null;
   try{if(window.Hero3D)hero=Hero3D.init({canvas:$('gl'),host:$('stage'),reduce:reduce})}catch(e){console.error(e);hero=null}
   if(!hero)$('stage').classList.add('fallback');
+
+  /* sticky CTA on phones: visible once the hero is gone, hidden near the form */
+  (function(){
+    const cta=$('mcta'),hero=$('hero'),demo=$('demo');
+    if(!cta||!('IntersectionObserver' in window))return;
+    let heroOut=false,demoIn=false;
+    const upd=()=>cta.classList.toggle('on',heroOut&&!demoIn);
+    new IntersectionObserver(es=>es.forEach(e=>{heroOut=!e.isIntersecting;upd()}),{threshold:0}).observe(hero);
+    new IntersectionObserver(es=>es.forEach(e=>{demoIn=e.isIntersecting;upd()}),{threshold:.15}).observe(demo);
+  })();
 
   /* reveal */
   const rvs=document.querySelectorAll('.rv');

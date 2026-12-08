@@ -17,12 +17,14 @@ function init(opts){
 
   const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
   const C=hex=>new THREE.Color(hex).convertSRGBToLinear();
-  renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio||1,1.5),2));
+  const MOBILE=matchMedia('(pointer:coarse)').matches||innerWidth<900;
+  let pr=MOBILE?Math.min(window.devicePixelRatio||1,1.75):Math.min(Math.max(window.devicePixelRatio||1,1.5),2);
+  renderer.setPixelRatio(pr);
   renderer.outputEncoding=THREE.sRGBEncoding;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.15;
   renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type=MOBILE?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
 
   const BG=0x0a1420;
   const scene=new THREE.Scene();
@@ -90,7 +92,7 @@ function init(opts){
   scene.add(new THREE.HemisphereLight(C(0x9fb4d8),C(0x1a1410),.28));
   const key=new THREE.SpotLight(C(0xfff6ee),3.4,60,.62,.85,1);
   key.position.set(-5.5,10.5,9.5);key.target.position.set(2,1.2,.6);
-  key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0003;key.shadow.normalBias=.03;key.shadow.radius=4;
+  key.castShadow=true;key.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);key.shadow.bias=-.0003;key.shadow.normalBias=.03;key.shadow.radius=4;
   scene.add(key,key.target);
   const rim=new THREE.DirectionalLight(C(0xffc04a),2.4);rim.position.set(9,6,-9);scene.add(rim);
   const fill=new THREE.DirectionalLight(C(0x7fa6ff),.75);fill.position.set(-9,4,4);scene.add(fill);
@@ -122,7 +124,7 @@ function init(opts){
 
   /* ---------- the two sites (canvas textures) ---------- */
   const PW=2.2,PH=1.5,PD=.14,LW=1040,LH=Math.round(1040*PH/PW);
-  const TS=2; // texture scale over the logical size
+  const TS=MOBILE?1.5:2; // texture scale over the logical size
   const cOld=cv(LW*TS,LH*TS),cNew=cv(LW*TS,LH*TS);
   const tOld=ctex(cOld),tNew=ctex(cNew);
   function drawSites(){
@@ -415,8 +417,18 @@ function init(opts){
     renderer.render(scene,camera);
   }
   let clock=0;
+  // adaptive resolution: if the device struggles, lower the pixel ratio step by step
+  let slow=0,prevT=0;
+  function adapt(now){
+    if(prevT){
+      const ft=now-prevT;
+      slow=ft>34?slow+1:Math.max(0,slow-2);
+      if(slow>80&&pr>1){pr=Math.max(1,pr-.25);renderer.setPixelRatio(pr);resize();slow=0}
+    }
+    prevT=now;
+  }
   function frame(now){
-    raf=0;if(!loopOn)return;
+    raf=0;if(!loopOn)return;adapt(now);
     const real=Math.min(.05,(now-(last||now))/1000);last=now;clock+=real;
     const dt=real*timeScale,subs=Math.max(1,Math.ceil(dt/.02)),sdt=dt/subs;
     for(let i=0;i<subs;i++){sim+=sdt;craneStep(sdt);stepWaiters(sdt)}
