@@ -45,7 +45,7 @@ svg{display:block;max-width:100%}
 .h2{font-family:var(--f-display);font-weight:800;font-size:clamp(2.1rem,4.3vw,3.5rem);line-height:1.04;letter-spacing:-.025em;max-width:20ch}
 .mk{color:var(--accent);white-space:nowrap}
 .s-paper .mk{color:var(--ink);background:linear-gradient(transparent 58%,var(--accent) 58% 90%,transparent 90%);padding:0 .08em;margin:0 -.08em}
-.s-yellow .mk{color:var(--ink);background:linear-gradient(transparent 58%,rgba(10,20,32,.9) 58% 64%,transparent 64%)}
+.s-yellow .mk{color:var(--ink);background:none}
 .lede{color:var(--muted);max-width:56ch;margin-top:20px}
 .s-paper .lede,.s-yellow .lede{color:var(--muted-dark)}
 .sec-head{margin-bottom:clamp(36px,5vw,60px)}
@@ -122,41 +122,86 @@ svg{display:block;max-width:100%}
 .set{position:absolute;inset:0}
 .set[hidden]{display:none}
 .pane{position:absolute;inset:0;display:flex;flex-direction:column}
-.old{background:#c0c0c0;font-family:"Times New Roman",serif;color:#000;padding:calc(var(--u)*3);padding-bottom:calc(var(--u)*9)}
-.old h5{font:700 calc(var(--u)*4.6)/1 "Comic Sans MS","Comic Sans",cursive;color:#f0f;text-shadow:2px 2px #0ff}
-.old .mq{background:#000;color:#0f0;font:calc(var(--u)*1.5) monospace;padding:calc(var(--u)*.5);margin:calc(var(--u)*1.4) 0;white-space:nowrap;overflow:hidden}
-.old .mq b{display:inline-block;animation:mq 9s linear infinite}
+/* old sites (early 2000s) */
+.old{padding:calc(var(--u)*1.6) calc(var(--u)*2) calc(var(--u)*7);font:calc(var(--u)*1.4)/1.35 Verdana,Geneva,sans-serif;color:#000;background-color:#d9f2d9;background-image:radial-gradient(#a9d4a9 1px,transparent 1.6px);background-size:7px 7px}
+.old.ob{background-color:#f5ecd2;background-image:radial-gradient(#d8c79a 1px,transparent 1.6px)}
+.o-top{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#000080,#1084d0);color:#ff0;padding:calc(var(--u)*.8) calc(var(--u)*1.6);border:2px outset #ddd}
+.o-logo{font:700 calc(var(--u)*3.3)/1 "Comic Sans MS","Comic Sans",cursive;text-shadow:2px 2px #f0f}
+.o-blink{background:#e00;color:#ff0;font:700 calc(var(--u)*1.5) Arial,sans-serif;padding:.2em .7em;border-radius:50%;transform:rotate(12deg);animation:oblink 1s steps(2) infinite}
+@keyframes oblink{50%{opacity:.15}}
+.o-mq{background:#000;color:#0f0;font:calc(var(--u)*1.4) "Courier New",monospace;padding:calc(var(--u)*.5);margin:calc(var(--u)*1) 0;white-space:nowrap;overflow:hidden;border:2px inset #888}
+.o-mq b{display:inline-block;animation:mq 12s linear infinite}
 @keyframes mq{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.old .tiles{display:flex;gap:calc(var(--u)*1.2);flex:1}
-.old .tiles i{flex:1;border:4px outset #888;background:#ff0}
-.old .tiles i:nth-child(2){background:#f80}.old .tiles i:nth-child(3){background:#0cf}
-.old small{font:calc(var(--u)*1.5) "Times New Roman",serif;margin-top:calc(var(--u)*1.2)}
+.o-body{display:grid;grid-template-columns:calc(var(--u)*13.5) 1fr calc(var(--u)*14.5);gap:calc(var(--u)*1.2);flex:1;min-height:0}
+.o-nav{background:#fffacd;border:2px ridge #999;padding:calc(var(--u)*.9) calc(var(--u)*1.1);font-size:calc(var(--u)*1.3);list-style:none;overflow:hidden}
+.o-nav li{margin:calc(var(--u)*.55) 0;color:#00e;text-decoration:underline;white-space:nowrap}
+.o-nav li::before{content:"► ";color:#c00;text-decoration:none;display:inline-block}
+.o-nav li:nth-child(4){color:#551a8b}
+.o-main{background:#fff;border:2px inset #888;padding:calc(var(--u)*1.2) calc(var(--u)*1.6);overflow:hidden;font-family:"Times New Roman",serif}
+.o-main h6{font:700 calc(var(--u)*2.5)/1.1 "Times New Roman",serif;color:#800000;text-decoration:underline;text-align:center;margin-bottom:calc(var(--u)*.8)}
+.o-main p{font-size:calc(var(--u)*1.45);line-height:1.35;margin-bottom:calc(var(--u)*.8)}
+.o-main u{color:#00e}
+.o-tab{width:100%;border-collapse:collapse;border:2px solid #000;margin:calc(var(--u)*.7) 0;font-size:calc(var(--u)*1.35)}
+.o-tab th{background:#000080;color:#fff;padding:calc(var(--u)*.3)}
+.o-tab td{border:1px solid #000;padding:calc(var(--u)*.3) calc(var(--u)*.7)}
+.o-red{color:#e00;font-weight:700;animation:oblink 1s steps(2) infinite}
+.o-img{float:right;width:calc(var(--u)*13);margin:0 0 calc(var(--u)*.6) calc(var(--u)*1.2);border:3px ridge #777;background:#e8e8e8;text-align:center;font:italic calc(var(--u)*1.05)/1.2 Arial,sans-serif;color:#444;padding:calc(var(--u)*.4)}
+.o-img svg{width:100%;height:auto;image-rendering:pixelated;filter:contrast(1.25) saturate(1.4)}
+.o-side{display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.o-box{background:#fff;border:2px ridge #999;padding:calc(var(--u)*.8);text-align:center;font-size:calc(var(--u)*1.2)}
+.o-count span{display:inline-block;margin-top:.3em;background:#000;color:#f00;font:700 calc(var(--u)*2) "Courier New",monospace;letter-spacing:.12em;padding:.1em .35em}
+.o-uc{background:repeating-linear-gradient(-45deg,#ff0 0 8px,#000 8px 16px);padding:calc(var(--u)*.6)}
+.o-uc b{display:block;background:#ff0;border:2px solid #000;padding:calc(var(--u)*.5);font:700 calc(var(--u)*1.25) Arial,sans-serif}
+.o-guest{background:linear-gradient(#eee,#bbb);border:2px outset #ddd;font:700 calc(var(--u)*1.25) Arial,sans-serif;padding:calc(var(--u)*.7);text-align:center}
+.o-foot{margin-top:calc(var(--u)*.9);text-align:center;font:calc(var(--u)*1.1) Arial,sans-serif;color:#333}
 .new{clip-path:polygon(100% 0,100% 0,100% 100%)}
-/* new: florist (light) */
-.fi{background:#f3f7ef;color:#12372a}
-.fi-nav{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*2.4) calc(var(--u)*4)}
-.fi-nav b{font:800 calc(var(--u)*2.8)/1 var(--f-display)}
-.fi-links{display:flex;gap:calc(var(--u)*3);font:500 calc(var(--u)*1.5) var(--f-text);color:#4c6a5c}
-.fi-btn{background:#12372a;color:#fff;font:700 calc(var(--u)*1.5) var(--f-text);padding:calc(var(--u)*1) calc(var(--u)*2.4);border-radius:99px;white-space:nowrap}
-.fi-main{flex:1;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:calc(var(--u)*3);padding:0 calc(var(--u)*4);min-height:0}
-.fi-main small{font:600 calc(var(--u)*1.4) var(--f-text);color:#c2410c}
-.fi-main h5{font:800 calc(var(--u)*7.2)/.98 var(--f-display);letter-spacing:-.03em;margin:calc(var(--u)*1.2) 0 calc(var(--u)*1.6)}
-.fi-main p{font:400 calc(var(--u)*1.7)/1.5 var(--f-text);color:#4c6a5c;margin-bottom:calc(var(--u)*2.2);max-width:34ch}
-.fi-art{height:100%;min-height:0;display:grid;place-items:center}
-.fi-art svg{width:74%;height:auto;max-height:100%}
-.fi-cards,.ed-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.6);padding:0 calc(var(--u)*4) calc(var(--u)*7)}
-.fi-cards div{background:#e4efdc;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.5);font:700 calc(var(--u)*1.6) var(--f-text);color:#12372a}
-.fi-cards small,.ed-cards small{display:block;font:400 calc(var(--u)*1.2) var(--f-text);margin-top:calc(var(--u)*.3);opacity:.7}
-/* new: builder (dark) */
-.ed{background:#0c1a2b;color:#fff;background-image:radial-gradient(60% 70% at 78% 45%,rgba(255,198,26,.22),transparent 70%)}
-.ed .fi-nav b{color:#fff}
-.ed .fi-links{color:rgba(255,255,255,.6)}
-.ed-btn{background:var(--accent);color:#0a1420;font:700 calc(var(--u)*1.5) var(--f-text);padding:calc(var(--u)*1) calc(var(--u)*2.4);border-radius:6px;white-space:nowrap}
-.ed .fi-main small{color:var(--accent)}
-.ed .fi-main h5 span{background:linear-gradient(transparent 60%,rgba(255,198,26,.9) 60% 92%,transparent 92%);color:#0a1420;padding:0 .06em;margin:0 -.06em}
-.ed .fi-main h5 span{color:#fff;background:linear-gradient(transparent 62%,rgba(255,198,26,.55) 62% 92%,transparent 92%)}
-.ed .fi-main p{color:rgba(255,255,255,.7)}
-.ed-cards div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:calc(var(--u)*1);padding:calc(var(--u)*1.5);font:700 calc(var(--u)*1.6) var(--f-text);color:#fff}
+
+/* new sites (modern) */
+.nw{background:#fff;color:#111}
+.nw-util{background:var(--c1);color:var(--c1t,#fff);text-align:center;font:600 calc(var(--u)*1.2)/1 var(--f-text);padding:calc(var(--u)*.85) 0;letter-spacing:.01em}
+.nw-nav{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*1.8) calc(var(--u)*4);border-bottom:1px solid rgba(0,0,0,.07)}
+.nw-brand{font:800 calc(var(--u)*2.7)/1 var(--f-display);letter-spacing:-.02em;display:flex;align-items:baseline;gap:calc(var(--u)*.6)}
+.nw-brand i{font:500 calc(var(--u)*1.3) var(--f-text);font-style:normal;opacity:.55;letter-spacing:0}
+.nw-links{display:flex;gap:calc(var(--u)*2.6);font:600 calc(var(--u)*1.4) var(--f-text);opacity:.78}
+.nw-ico{display:flex;gap:calc(var(--u)*1.6);align-items:center}
+.nw-ico svg{width:calc(var(--u)*2.2);height:calc(var(--u)*2.2)}
+.nw-ico em{font:700 calc(var(--u)*1.05)/1 var(--f-text);font-style:normal;background:var(--c2);color:#fff;border-radius:99px;padding:.3em .55em;margin-left:-1.1em;margin-top:-1.4em}
+.nw-hero{flex:1;display:grid;grid-template-columns:1.2fr 1fr;gap:calc(var(--u)*3);padding:calc(var(--u)*1.6) calc(var(--u)*4) 0;align-items:center;min-height:0}
+.nw-kick{font:700 calc(var(--u)*1.3) var(--f-text);color:var(--c2)}
+.nw-hero h5{font:800 calc(var(--u)*4.7)/1 var(--f-display);letter-spacing:-.03em;margin:calc(var(--u)*.7) 0 calc(var(--u)*1.1);color:var(--c1)}
+.nw-hero p{font:400 calc(var(--u)*1.5)/1.45 var(--f-text);opacity:.72;max-width:38ch;margin-bottom:calc(var(--u)*1.5)}
+.nw-actions{display:flex;gap:calc(var(--u)*1.2);align-items:center}
+.nw-btn{background:var(--c1);color:var(--c1t,#fff);font:700 calc(var(--u)*1.5) var(--f-text);padding:calc(var(--u)*1.1) calc(var(--u)*2.5);border-radius:99px;white-space:nowrap}
+.nw-ghost{border:2px solid var(--c1);color:var(--c1);font:700 calc(var(--u)*1.5) var(--f-text);padding:calc(var(--u)*.95) calc(var(--u)*2.3);border-radius:99px;white-space:nowrap}
+.nw-trust{display:flex;gap:calc(var(--u)*1.8);margin-top:calc(var(--u)*1.4);font:600 calc(var(--u)*1.25) var(--f-text);opacity:.8}
+.nw-trust b{color:var(--c2)}
+.nw-art{position:relative;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.nw-card{position:relative;flex:none;width:70%;aspect-ratio:1/.86;border-radius:calc(var(--u)*2.4);background:var(--grad);box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) rgba(10,20,32,.18);overflow:hidden;display:grid;place-items:center}
+.nw-card svg{width:74%;height:auto;filter:drop-shadow(0 calc(var(--u)*1.2) calc(var(--u)*1.4) rgba(0,0,0,.18))}
+.nw-card.pic svg{width:100%;height:100%;filter:none}
+.nw-chip{position:absolute;background:#fff;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.9) calc(var(--u)*1.5);font:700 calc(var(--u)*1.25)/1.3 var(--f-text);box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2.4) rgba(10,20,32,.2);color:#111;display:flex;gap:calc(var(--u)*.8);align-items:center}
+.nw-chip i{width:calc(var(--u)*1);height:calc(var(--u)*1);border-radius:50%;background:#16a34a}
+.nw-chip small{display:block;font-weight:500;opacity:.6;font-size:calc(var(--u)*1.05)}
+.nw-chip.c1{left:-2%;bottom:14%}.nw-chip.c2{right:-1%;top:10%}
+.nw-prods{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.5);padding:calc(var(--u)*1.4) calc(var(--u)*4) calc(var(--u)*6.2)}
+.nw-prod{background:#fff;border:1px solid rgba(10,20,32,.1);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.9);box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1.4) rgba(10,20,32,.06)}
+.nw-prod .im{height:calc(var(--u)*6);border-radius:calc(var(--u)*.8);display:grid;place-items:center;background:var(--bg)}
+.nw-prod .im svg{height:calc(var(--u)*5.4);width:auto;color:var(--col)}
+.nw-prod b{display:block;font:700 calc(var(--u)*1.35)/1.2 var(--f-text);margin-top:calc(var(--u)*.7)}
+.nw-prod span{display:flex;justify-content:space-between;align-items:center;font:700 calc(var(--u)*1.3) var(--f-text);color:var(--c2);margin-top:calc(var(--u)*.3)}
+.nw-prod span em{font:700 calc(var(--u)*1.1) var(--f-text);font-style:normal;background:var(--c1);color:var(--c1t,#fff);border-radius:99px;padding:.3em .8em}
+.nf{--c1:#12372a;--c2:#c2410c;background:#fffdf9}
+.nb{--c1:#ffc61a;--c1t:#0a1420;--c2:#ffc61a;background:#0c1a2b;color:#fff}
+.nb .nw-util{background:#ffc61a}
+.nb .nw-nav{border-color:rgba(255,255,255,.1)}
+.nb .nw-brand i{opacity:.6}
+.nb .nw-hero h5{color:#fff}
+.nb .nw-hero p{opacity:.72}
+.nb .nw-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.nb .nw-trust{opacity:.85}
+.nb .nw-prod{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);box-shadow:none}
+.nb .nw-prod .im{background:rgba(255,198,26,.1)}
+.nb .nw-prod span{color:#ffc61a}
 .mtag{position:absolute;bottom:calc(var(--u)*2);z-index:6;font:600 calc(var(--u)*1.35)/1 var(--f-text);padding:calc(var(--u)*.9) calc(var(--u)*1.6);border-radius:4px;pointer-events:none}
 .mtag.a{left:calc(var(--u)*2);background:var(--paper);color:var(--ink)}
 .mtag.b{right:calc(var(--u)*2);background:var(--accent);color:var(--ink)}
@@ -237,28 +282,68 @@ svg{display:block;max-width:100%}
 .readout{margin:6px auto 0;display:inline-flex;align-items:baseline;gap:14px;padding:12px 22px;border-radius:8px;background:#07101a;border:1px solid var(--line)}
 .readout b{font:800 32px/1 var(--f-display);color:var(--accent)}
 .readout b small{font:600 16px var(--f-text);color:rgba(238,241,244,.45)}
-.readout>span{font:600 15px var(--f-text);color:rgba(238,241,244,.85);min-width:15ch;text-align:left}
-.lvl-wrap p{margin-top:20px;color:var(--muted);font-size:15.5px}
+.readout>span{font:600 15px var(--f-text);color:rgba(238,241,244,.85);min-width:13ch;text-align:left}
+.lvl-wrap p{margin:20px auto 0;color:var(--muted);font-size:16px;max-width:36ch;min-height:3.2em}
 .lvl-wrap .btn{margin-top:20px}
 
-/* schedule (gantt) */
-.gantt{display:grid;gap:0}
-.gantt__head,.gantt__row{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:clamp(20px,4vw,56px);align-items:center}
-.gantt__axis{position:relative;height:34px;font:500 13px var(--f-text);color:var(--muted)}
-.gantt__axis i{position:absolute;top:0;font-style:normal;transform:translateX(-50%);white-space:nowrap}
-.gantt__axis i:first-child{transform:none}.gantt__axis i:last-child{transform:translateX(-100%)}
-.gantt__row{padding:22px 0;border-top:1px solid var(--line)}
-.gantt__row:last-child{border-bottom:1px solid var(--line)}
-.gantt__txt b{font:800 22px/1.1 var(--f-display);display:block;letter-spacing:-.01em}
-.gantt__txt p{color:var(--muted);font-size:15.5px;margin-top:6px}
-.gantt__track{position:relative;height:44px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%)}
-.bar{position:absolute;top:6px;bottom:6px;left:calc(var(--s)*1%);width:calc(var(--w)*1%);background:var(--accent);border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--r)*.28s + .3s)}
-.bar.opt{background:repeating-linear-gradient(-45deg,var(--accent) 0 8px,#e0ac00 8px 16px)}
-.in .bar{transform:none}
-.ms{position:absolute;top:50%;left:calc(var(--p)*1%);width:22px;height:22px;margin:-11px 0 0 -11px;background:var(--paper);transform:rotate(45deg) scale(0);border-radius:3px;transition:transform .6s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--r)*.28s + 1s);box-shadow:0 0 0 4px var(--ink)}
-.in .ms{transform:rotate(45deg) scale(1)}
-.mslabel{position:absolute;top:-22px;left:calc(var(--p)*1%);transform:translateX(-50%);font:600 12.5px var(--f-text);color:var(--paper);white-space:nowrap;opacity:0;transition:opacity .5s ease 1.6s}
-.in .mslabel{opacity:1}
+/* steps timeline */
+.tl{display:grid;gap:clamp(36px,5vw,64px);--g:clamp(36px,5vw,64px)}
+.stp{position:relative;display:grid;grid-template-columns:64px 1fr minmax(260px,430px);gap:clamp(18px,3vw,44px);align-items:center}
+.stp__n{width:64px;height:64px;border-radius:50%;background:var(--ink);border:3px solid rgba(238,241,244,.22);display:grid;place-items:center;font:800 26px var(--f-display);color:var(--muted);position:relative;z-index:2;transition:background .5s,border-color .5s,color .5s,transform .6s cubic-bezier(.34,1.56,.64,1),box-shadow .6s}
+.stp.on .stp__n{background:var(--accent);border-color:var(--accent);color:var(--ink);transform:scale(1.08);box-shadow:0 0 0 9px rgba(255,198,26,.18)}
+.stp__ln{position:absolute;left:30px;top:32px;width:4px;height:calc(100% + var(--g));background:var(--line);border-radius:2px;z-index:1}
+.stp__ln i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--accent);border-radius:2px;box-shadow:0 0 16px rgba(255,198,26,.55)}
+.stp__t{transition:opacity .6s,transform .7s cubic-bezier(.16,1,.3,1);opacity:.28;transform:translateX(-12px)}
+.stp.on .stp__t{opacity:1;transform:none}
+.stp__t h3{font:800 clamp(1.5rem,2.5vw,2.1rem)/1.08 var(--f-display);letter-spacing:-.02em}
+.stp__t p{color:var(--muted);margin-top:10px;max-width:42ch}
+.stp__v{height:196px;background:var(--ink-2);border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center;opacity:.35;transform:translateX(18px) scale(.97);transition:opacity .7s,transform .8s cubic-bezier(.16,1,.3,1),border-color .5s}
+.stp.on .stp__v{opacity:1;transform:none;border-color:rgba(255,198,26,.4)}
+/* visual 1: the link flies off */
+.v1{width:78%}
+.v1__bar{height:40px;border-radius:8px;background:#07101a;border:1px solid var(--line);display:flex;align-items:center;padding:0 14px;font:500 14px var(--f-mono);color:rgba(238,241,244,.85);overflow:hidden}
+.v1__bar span{display:inline-block;overflow:hidden;white-space:nowrap;width:0;border-right:2px solid var(--accent)}
+.stp.on .v1__bar span{animation:v1type 6s steps(16) infinite}
+@keyframes v1type{0%{width:0}30%,86%{width:16ch}90%,100%{width:0}}
+.v1__send{margin-top:16px;display:flex;justify-content:flex-end}
+.v1__send b{padding:10px 18px;border-radius:6px;background:var(--accent);color:var(--ink);font:700 14px var(--f-text)}
+.stp.on .v1__send b{animation:v1press 6s infinite}
+@keyframes v1press{0%,32%{transform:none}35%{transform:translateY(3px) scale(.96)}38%,100%{transform:none}}
+.v1 svg{position:absolute;right:16%;top:46%;width:34px;height:34px;color:var(--accent);opacity:0}
+.stp.on .v1 svg{animation:v1fly 6s infinite}
+@keyframes v1fly{0%,36%{opacity:0;transform:translate(0,0) rotate(0)}40%{opacity:1}70%{opacity:1;transform:translate(60px,-92px) rotate(-12deg)}78%,100%{opacity:0;transform:translate(90px,-120px) rotate(-12deg)}}
+/* visual 2: the demo builds itself */
+.v2{width:78%;display:grid;gap:10px}
+.v2 i{display:block;border-radius:6px;background:#1c2f45;transition:none}
+.v2 .h{height:16px}.v2 .hero{height:62px}.v2 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.v2 .row i{height:34px}
+.stp.on .v2 i{animation:v2fill 6s infinite}
+.v2 .h{--c:#eef1f4}.v2 .hero{--c:#ffc61a;animation-delay:.5s!important}.v2 .row i:nth-child(1){--c:#4b6a8c;animation-delay:1s!important}.v2 .row i:nth-child(2){--c:#4b6a8c;animation-delay:1.3s!important}.v2 .row i:nth-child(3){--c:#4b6a8c;animation-delay:1.6s!important}
+@keyframes v2fill{0%,6%{background:#1c2f45}18%,88%{background:var(--c)}96%,100%{background:#1c2f45}}
+.v2__ok{position:absolute;right:12px;top:12px;padding:6px 12px;border-radius:99px;background:#22c55e;color:#04210f;font:700 12.5px var(--f-text);opacity:0;transform:scale(.7)}
+.stp.on .v2__ok{animation:v2ok 6s infinite}
+@keyframes v2ok{0%,40%{opacity:0;transform:scale(.7)}48%,86%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.7)}}
+/* visual 3: you decide */
+.v3{display:grid;gap:16px;justify-items:center}
+.v3__btns{display:flex;gap:12px}
+.v3__btns b{padding:13px 20px;border-radius:6px;font:700 15px var(--f-text)}
+.v3__yes{background:var(--accent);color:var(--ink);border-bottom:4px solid rgba(0,0,0,.3)}
+.v3__no{border:2px solid rgba(238,241,244,.35);color:var(--muted)}
+.stp.on .v3__yes{animation:v3press 5s infinite}
+@keyframes v3press{0%,30%{transform:none}34%{transform:translateY(3px);border-bottom-width:1px}40%,100%{transform:none;border-bottom-width:4px}}
+.v3__note{display:flex;align-items:center;gap:10px;font:600 14px var(--f-text);color:var(--muted)}
+.v3__note svg{width:22px;height:22px;color:#22c55e;opacity:0;transform:scale(.4)}
+.stp.on .v3__note svg{animation:v3tick 5s infinite}
+@keyframes v3tick{0%,36%{opacity:0;transform:scale(.4)}44%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(.4)}}
+/* visual 4: online */
+.v4{position:relative;display:grid;place-items:center;width:100%;height:100%}
+.v4 .ring{position:absolute;width:70px;height:70px;border-radius:50%;border:2px solid var(--accent);opacity:0}
+.stp.on .v4 .ring{animation:v4ring 3.2s ease-out infinite}
+.v4 .ring:nth-child(2){animation-delay:1.05s!important}.v4 .ring:nth-child(3){animation-delay:2.1s!important}
+@keyframes v4ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.6);opacity:0}}
+.v4__chip{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:8px;background:#07101a;border:1px solid rgba(34,197,94,.55);font:500 14px var(--f-mono);color:var(--paper)}
+.v4__chip i{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6)}
+.stp.on .v4__chip i{animation:v4dot 1.6s infinite}
+@keyframes v4dot{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}100%{box-shadow:0 0 0 12px rgba(34,197,94,0)}}
 
 /* price */
 .price{display:grid;grid-template-columns:auto 1fr;gap:clamp(32px,6vw,96px);align-items:center}
@@ -333,16 +418,23 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
   .hero__body{max-width:none;margin:0}
   .h1{font-size:clamp(2.6rem,11vw,4.2rem)}
   .panel,.price,.contact{grid-template-columns:1fr}
-  .gantt__head{display:none}
-  .gantt__row{grid-template-columns:1fr;gap:14px}
+  .stp{grid-template-columns:48px 1fr;gap:16px 18px;align-items:start}
+  .stp__n{width:48px;height:48px;font-size:21px}
+  .stp__ln{left:22px;top:24px}
+  .stp__v{grid-column:2}
 }
 @media (max-width:700px){
   body{font-size:16.5px}
   .bento{grid-template-columns:1fr}
   .cell.w4,.cell.w3,.cell.w2{grid-column:auto}
   .compare{aspect-ratio:4/5;--u:2cqw}
-  .fi-links,.fi-main p,.fi-cards small,.ed-cards small,.old small{display:none}
-  .fi-main{grid-template-columns:1fr .9fr;gap:calc(var(--u)*1.5)}
+  .o-nav,.o-side,.nw-util,.nw-links,.nw-trust,.nw-hero p,.nw-chip,.nw-ghost,.nw-ico em{display:none}
+  .o-body{grid-template-columns:1fr}
+  .o-img{width:calc(var(--u)*22)}
+  .nw-hero{grid-template-columns:1fr .85fr;gap:calc(var(--u)*1.5)}
+  .nw-hero h5{font-size:calc(var(--u)*5.2)}
+  .nw-prods{grid-template-columns:repeat(2,1fr)}
+  .nw-prod:nth-child(n+3){display:none}
   .btn--lg{width:100%}
   .hero__ctas{gap:18px}
   .logo b{font-size:16px}
@@ -352,11 +444,17 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
   .h1 .l>span,.fade,.rv{opacity:1;transform:none}
   .typed{width:26ch;border:0}.hit{opacity:1;transform:none}
   .sw-row i{transform:none}.meter__bar i{width:96%}
-  .bar{transform:none}.ms{transform:rotate(45deg) scale(1)}.mslabel{opacity:1}
+  .stp__t,.stp__v{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="bq" viewBox="0 0 100 100"><path d="M26 74l24 24 24-24z" fill="#f3e5c8" stroke="#d6bf92" stroke-width="1.5"/><path d="M50 58V86M42 62l8 24M58 62l-8 24" stroke="#2f7d4f" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M36 66c-8-2-12 2-14 8 8 2 13-1 14-8zM64 66c8-2 12 2 14 8-8 2-13-1-14-8z" fill="#3f9a63"/><g fill="currentColor"><circle cx="50" cy="26" r="14"/><circle cx="31" cy="36" r="12.5"/><circle cx="69" cy="36" r="12.5"/><circle cx="41" cy="50" r="11.5"/><circle cx="60" cy="50" r="11.5"/></g><g fill="#fff" opacity=".35"><circle cx="45" cy="21" r="5"/><circle cx="27" cy="32" r="4"/><circle cx="65" cy="31" r="4"/></g><g fill="#ffc61a"><circle cx="50" cy="27" r="4.2"/><circle cx="31" cy="37" r="3.6"/><circle cx="69" cy="37" r="3.6"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.500 15.500L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</defs></svg>
 
 <header class="nav">
   <div class="container nav__inner">
@@ -365,9 +463,9 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
       <b>Ristruttura il tuo sito</b>
     </a>
     <nav class="nav__links" aria-label="Sezioni">
-      <a href="#confronto">Il confronto</a>
-      <a href="#cosa-trovi">Cosa trovi</a>
-      <a href="#lavori">I lavori</a>
+      <a href="#confronto">Prima e dopo</a>
+      <a href="#cosa-trovi">Cosa ottieni</a>
+      <a href="#lavori">Come funziona</a>
       <a href="#prezzo">Prezzo</a>
       <a href="#domande">Domande</a>
     </nav>
@@ -386,15 +484,15 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
   <div class="container hero__inner">
     <div class="hero__body">
       <span class="kicker fade" style="--d:-.1">Siti web rifatti da zero</span>
-      <h1 class="h1" aria-label="Un sito nuovo che torna a portarti clienti.">
-        <span class="l"><span style="--i:0">Un sito nuovo</span></span>
-        <span class="l"><span style="--i:1">che torna a</span></span>
-        <span class="l"><span style="--i:2"><span class="mk">portarti clienti.</span></span></span>
+      <h1 class="h1" aria-label="Il tuo sito è la tua vetrina. Rifacciamola da zero.">
+        <span class="l"><span style="--i:0">Il tuo sito è</span></span>
+        <span class="l"><span style="--i:1">la tua vetrina.</span></span>
+        <span class="l"><span style="--i:2"><span class="mk">Rifacciamola</span> da zero.</span></span>
       </h1>
-      <p class="lede fade" style="--d:0">Ricostruiamo il tuo sito partendo da 199 €. Prima vedi la demo della nuova home, poi decidi: se non fa per te, finisce lì e non spendi nulla.</p>
+      <p class="lede fade" style="--d:0">Un sito vecchio allontana i clienti prima ancora che ti chiamino. Noi lo ricostruiamo, a partire da 199 €: prima vedi la demo della nuova home, poi decidi. Se non fa per te, non spendi nulla.</p>
       <div class="hero__ctas fade" style="--d:.12">
         <a class="btn btn--primary btn--lg" href="#demo">Chiedi la demo gratuita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="link" href="#lavori">Guarda come lavoriamo</a>
+        <a class="link" href="#lavori">Scopri come funziona</a>
       </div>
       <p class="hero__note fade" style="--d:.2">Da 199 €  ·  demo gratuita  ·  nessun impegno</p>
     </div>
@@ -406,8 +504,8 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
 <section class="sec s-paper" id="confronto" style="--wc:var(--ink)">
   <div class="container">
     <div class="sec-head rv">
-      <span class="kicker">Il confronto</span>
-      <h2 class="h2">Lo stesso sito, prima e <span class="mk">dopo i lavori</span></h2>
+      <span class="kicker">Prima e dopo</span>
+      <h2 class="h2">Guarda la differenza: <span class="mk">il tuo sito, prima e dopo</span></h2>
       <p class="lede">Trascina il rullo da destra a sinistra: la vernice fresca copre il vecchio sito. Gli esempi sono attività inventate, fatte per mostrarti cosa cambia.</p>
     </div>
     <div class="tabs rv" role="tablist" aria-label="Esempi">
@@ -421,35 +519,91 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
 
         <div class="set" data-set="fi">
           <div class="pane old">
-            <h5>Fioreria Margherita</h5>
-            <div class="mq"><b>*** BENVENUTI *** Fiori freschi *** Sito aggiornato al 2008 ***</b></div>
-            <div class="tiles"><i></i><i></i><i></i></div>
-            <small>Visitatori: 002764</small>
-          </div>
-          <div class="pane new fi">
-            <div class="fi-nav"><b>Margherita</b><span class="fi-links"><span>Bouquet</span><span>Piante</span><span>Consegne</span></span><span class="fi-btn">Ordina</span></div>
-            <div class="fi-main">
-              <div><small>Consegna in giornata in tutta la città</small><h5>Fiori freschi,<br>ogni giorno.</h5><p>Bouquet fatti a mano e piante da interno, con ritiro in negozio o consegna a casa.</p><span class="fi-btn">Scegli il bouquet</span></div>
-              <div class="fi-art"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 78)"><g fill="#f4a3bb"><ellipse cy="-34" rx="17" ry="30"/><ellipse cy="-34" rx="17" ry="30" transform="rotate(36)" fill="#f7b8cb"/><ellipse cy="-34" rx="17" ry="30" transform="rotate(72)"/><ellipse cy="-34" rx="17" ry="30" transform="rotate(108)" fill="#f7b8cb"/><ellipse cy="-34" rx="17" ry="30" transform="rotate(144)"/><ellipse cy="-34" rx="17" ry="30" transform="rotate(180)" fill="#f7b8cb"/><ellipse cy="-34" rx="17" ry="30" transform="rotate(216)"/><ellipse cy="-34" rx="17" ry="30" transform="rotate(252)" fill="#f7b8cb"/><ellipse cy="-34" rx="17" ry="30" transform="rotate(288)"/><ellipse cy="-34" rx="17" ry="30" transform="rotate(324)" fill="#f7b8cb"/></g><circle r="17" fill="#ffc61a"/><circle cx="3" cy="3" r="8" fill="#e0a800"/></g><path d="M100 108c-3 30 3 50-1 82" stroke="#2f7d4f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M99 154c-22-8-34-2-40 10 20 6 34 2 40-10z" fill="#3f9a63"/><path d="M100 140c23-10 37-4 44 8-21 8-37 4-44-8z" fill="#3f9a63"/></svg></div>
+            <div class="o-top"><span class="o-logo">❀ Fioreria Margherita ❀</span><span class="o-blink">NEW!</span></div>
+            <div class="o-mq"><b>*** Benvenuti nel nostro sito *** Fiori freschi tutti i giorni *** Sito aggiornato al 12/03/2008 ***</b></div>
+            <div class="o-body">
+              <ul class="o-nav"><li>Home</li><li>Chi siamo</li><li>Prodotti</li><li>Listino prezzi</li><li>Foto</li><li>Link utili</li><li>Libro ospiti</li><li>Contatti</li></ul>
+              <div class="o-main">
+                <h6>Benvenuti!</h6>
+                <div class="o-img"><svg viewBox="0 0 60 48" aria-hidden="true"><rect width="60" height="48" fill="#9fd0ff"/><rect y="34" width="60" height="14" fill="#3a8f3a"/><g stroke="#000" stroke-width="1.2"><circle cx="20" cy="22" r="7" fill="#f33"/><circle cx="32" cy="18" r="7" fill="#f6f"/><circle cx="42" cy="24" r="6" fill="#fd0"/></g><path d="M20 29v10M32 25v14M42 30v9" stroke="#060" stroke-width="2"/></svg>Le nostre rose (foto 2005)</div>
+                <p>Siamo una fioreria a conduzione familiare dal 1978. Da noi trovate fiori freschi, piante da interno e composizioni per matrimoni e cerimonie.</p>
+                <p>Per ordinare <u>telefonateci</u> in negozio dalle 8 alle 12 e dalle 15 alle 19. <u>Clicca qui</u> per scaricare il listino in formato .DOC</p>
+                <table class="o-tab"><tr><th>Prodotto</th><th>Prezzo</th></tr><tr><td>Rose (mazzo da 10)</td><td>€ 15,00</td></tr><tr><td>Piante da interno</td><td>da € 8,00</td></tr><tr><td>Composizioni per sposi</td><td>su preventivo</td></tr></table>
+                <p style="text-align:center"><span class="o-red">OFFERTA DEL MESE!!!</span> Mimose a prezzi speciali fino ad esaurimento scorte.</p>
+              </div>
+              <div class="o-side">
+                <div class="o-box o-count">Sei il visitatore n.<br><span>002764</span></div>
+                <div class="o-uc"><b>⚠ SITO IN COSTRUZIONE</b></div>
+                <div class="o-guest">Firma il libro ospiti</div>
+                <div class="o-box">Scrivici:<br><u style="color:#00e">fioreria@libero.it</u></div>
+              </div>
             </div>
-            <div class="fi-cards"><div>Bouquet<small>Pronti o su misura</small></div><div>Piante<small>Per casa e ufficio</small></div><div>Consegne<small>In giornata</small></div></div>
+            <div class="o-foot">Ottimizzato per Internet Explorer 6 · risoluzione 800x600 · © 2008 Fioreria Margherita</div>
+          </div>
+          <div class="pane new nw nf">
+            <div class="nw-util">Consegna gratuita sopra i 50 € · Ordina entro le 14 e consegniamo oggi</div>
+            <div class="nw-nav"><span class="nw-brand">Margherita<i>fioreria</i></span><span class="nw-links"><span>Bouquet</span><span>Piante</span><span>Matrimoni</span><span>Abbonamenti</span></span><span class="nw-ico"><svg><use href="#i-search"/></svg><svg><use href="#i-heart"/></svg><svg><use href="#i-bag"/></svg><em>2</em></span></div>
+            <div class="nw-hero">
+              <div>
+                <span class="nw-kick">Fiori freschi dal mercato, ogni mattina</span>
+                <h5>Un bouquet che dice tutto.</h5>
+                <p>Composizioni fatte a mano e consegnate in giornata.</p>
+                <div class="nw-actions"><span class="nw-btn">Scegli il bouquet</span><span class="nw-ghost">Come funziona</span></div>
+                <div class="nw-trust"><span><b>★ 4,9</b> · 212 recensioni</span><span>Pagamento sicuro</span></div>
+              </div>
+              <div class="nw-art"><div class="nw-card" style="--grad:linear-gradient(150deg,#ffe3ea,#fff0dc 70%)"><svg viewBox="0 0 100 100" style="color:#f4a3bb"><use href="#bq"/></svg></div><div class="nw-chip c2"><i></i><span>Consegna oggi<small>Ordina entro le 14</small></span></div><div class="nw-chip c1"><span>★★★★★<small>“Bellissimi e freschissimi”</small></span></div></div>
+            </div>
+            <div class="nw-prods">
+              <div class="nw-prod"><div class="im" style="--bg:#ffe9ef;--col:#f4a3bb"><svg viewBox="0 0 100 100"><use href="#bq"/></svg></div><b>Rose rosa</b><span>29 € <em>Aggiungi</em></span></div>
+              <div class="nw-prod"><div class="im" style="--bg:#fff4d6;--col:#f5b82e"><svg viewBox="0 0 100 100"><use href="#bq"/></svg></div><b>Girasoli</b><span>24 € <em>Aggiungi</em></span></div>
+              <div class="nw-prod"><div class="im" style="--bg:#efe9ff;--col:#9b7fe0"><svg viewBox="0 0 100 100"><use href="#bq"/></svg></div><b>Lavanda</b><span>26 € <em>Aggiungi</em></span></div>
+              <div class="nw-prod"><div class="im" style="--bg:#e4f4e6;--col:#e8e8e8"><svg viewBox="0 0 100 100"><use href="#bq"/></svg></div><b>Margherite</b><span>19 € <em>Aggiungi</em></span></div>
+            </div>
           </div>
         </div>
 
         <div class="set" data-set="ed" hidden>
-          <div class="pane old">
-            <h5>Impresa Edile Bianchi</h5>
-            <div class="mq"><b>*** Ristrutturazioni *** Preventivi gratuiti *** Chiamare in ufficio ***</b></div>
-            <div class="tiles"><i></i><i></i><i></i></div>
-            <small>Pagina in costruzione dal 2007</small>
-          </div>
-          <div class="pane new ed">
-            <div class="fi-nav"><b>Bianchi Edilizia</b><span class="fi-links"><span>Lavori</span><span>Progetti</span><span>Contatti</span></span><span class="ed-btn">Preventivo</span></div>
-            <div class="fi-main">
-              <div><small>Ristrutturazioni e nuove costruzioni</small><h5>Costruiamo case <span>che durano.</span></h5><p>Dal progetto alla consegna delle chiavi, con un solo referente e tempi chiari.</p><span class="ed-btn">Richiedi un preventivo</span></div>
-              <div class="fi-art"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="24" y="96" width="70" height="86" fill="#ffc61a"/><rect x="34" y="108" width="14" height="14" fill="#0c1a2b"/><rect x="58" y="108" width="14" height="14" fill="#0c1a2b"/><rect x="34" y="136" width="14" height="14" fill="#0c1a2b"/><rect x="58" y="136" width="14" height="14" fill="#0c1a2b"/><rect x="100" y="64" width="64" height="118" fill="#16283d" stroke="#ffc61a" stroke-width="4"/><path d="M112 82h12M140 82h12M112 104h12M140 104h12M112 126h12M140 126h12" stroke="#ffc61a" stroke-width="6"/><path d="M178 182V30M178 30H112M178 30l-30-14M118 30v22" stroke="#ffc61a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M10 182h190" stroke="#ffffff" stroke-opacity=".3" stroke-width="3"/></svg></div>
+          <div class="pane old ob">
+            <div class="o-top"><span class="o-logo">Impresa Edile Bianchi &amp; Figli</span><span class="o-blink">NEW!</span></div>
+            <div class="o-mq"><b>*** Ristrutturazioni *** Muratura *** Tinteggiatura *** Pavimenti *** Preventivi gratuiti telefonando in ufficio ***</b></div>
+            <div class="o-body">
+              <ul class="o-nav"><li>Home</li><li>L’azienda</li><li>Servizi</li><li>Cantieri</li><li>Preventivi</li><li>Link utili</li><li>Mappa</li><li>Contatti</li></ul>
+              <div class="o-main">
+                <h6>Benvenuti nel sito!</h6>
+                <div class="o-img"><svg viewBox="0 0 60 48" aria-hidden="true"><rect width="60" height="48" fill="#9fd0ff"/><rect y="38" width="60" height="10" fill="#3a8f3a"/><g stroke="#000" stroke-width="1.2"><rect x="14" y="18" width="32" height="20" fill="#e9b36a"/><path d="M10 18l20-12 20 12z" fill="#c33"/><rect x="26" y="26" width="8" height="12" fill="#654"/></g></svg>Cantiere in via Roma (foto 2006)</div>
+                <p>Dal 1982 eseguiamo lavori di ristrutturazione, muratura, tinteggiatura e pavimenti per privati e condomini della zona.</p>
+                <p>Per un preventivo <u>telefonate in ufficio</u> dalle 8 alle 12. <u>Scarica la brochure</u> in formato .DOC (2 MB)</p>
+                <table class="o-tab"><tr><th>Lavoro</th><th>Prezzo</th></tr><tr><td>Ristrutturazione bagno</td><td>da € 3.500</td></tr><tr><td>Tinteggiatura</td><td>a metro quadro</td></tr><tr><td>Pavimenti e rivestimenti</td><td>su preventivo</td></tr></table>
+                <p style="text-align:center"><span class="o-red">PREVENTIVI GRATUITI!!!</span> Telefonate senza impegno.</p>
+              </div>
+              <div class="o-side">
+                <div class="o-box o-count">Sei il visitatore n.<br><span>003981</span></div>
+                <div class="o-uc"><b>⚠ PAGINA IN COSTRUZIONE</b></div>
+                <div class="o-guest">Firma il libro ospiti</div>
+                <div class="o-box">Scrivici:<br><u style="color:#00e">info@bianchiedile.it</u></div>
+              </div>
             </div>
-            <div class="ed-cards"><div>Ristrutturazioni<small>Chiavi in mano</small></div><div>Nuove costruzioni<small>Dal progetto</small></div><div>Preventivo<small>Gratuito</small></div></div>
+            <div class="o-foot">Ottimizzato per Internet Explorer 6 · risoluzione 800x600 · © 2007 Bianchi &amp; Figli</div>
+          </div>
+          <div class="pane new nw nb">
+            <div class="nw-util">Preventivo gratuito e sopralluogo entro 48 ore</div>
+            <div class="nw-nav"><span class="nw-brand">Bianchi<i>edilizia</i></span><span class="nw-links"><span>Ristrutturazioni</span><span>Nuove costruzioni</span><span>Progetti</span><span>Chi siamo</span></span><span class="nw-btn">Preventivo</span></div>
+            <div class="nw-hero">
+              <div>
+                <span class="nw-kick">Dal 1982 a fianco di famiglie e condomini</span>
+                <h5>Costruiamo case che durano.</h5>
+                <p>Dal progetto alle chiavi, con un solo referente e tempi chiari.</p>
+                <div class="nw-actions"><span class="nw-btn">Richiedi un preventivo</span><span class="nw-ghost">Guarda i progetti</span></div>
+                <div class="nw-trust"><span><b>40+</b> anni di esperienza</span><span><b>★ 4,8</b> · 164 recensioni</span></div>
+              </div>
+              <div class="nw-art"><div class="nw-card pic" style="--grad:linear-gradient(170deg,#2a4f7c,#0c1a2b 72%)"><svg viewBox="0 0 120 108" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6aa5"/><stop offset=".7" stop-color="#f0a96a"/><stop offset="1" stop-color="#ffd58a"/></linearGradient></defs><rect width="120" height="108" fill="url(#sky)"/><circle cx="92" cy="74" r="12" fill="#fff3c2" opacity=".85"/><path d="M0 96h120v12H0z" fill="#16283d"/><rect x="26" y="52" width="58" height="44" fill="#1b2f48"/><rect x="26" y="52" width="58" height="6" fill="#ffc61a"/><rect x="32" y="64" width="14" height="18" fill="#ffe08a"/><rect x="52" y="64" width="14" height="18" fill="#ffe08a"/><rect x="70" y="64" width="9" height="32" fill="#0c1a2b"/><path d="M18 52h74l-8-12H26z" fill="#2a4766"/><path d="M104 96V22M104 22H70M104 22l-14-8M76 22v14" stroke="#0c1a2b" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div><div class="nw-chip c2"><i></i><span>Cantiere aperto<small>Via dei Mille, 12</small></span></div></div>
+            </div>
+            <div class="nw-prods">
+              <div class="nw-prod"><div class="im" style="--col:#ffc61a"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 84h68M24 84V46l26-20 26 20v38M42 84V60h16v24"/></svg></div><b>Ristrutturazioni</b><span>Chiavi in mano</span></div>
+              <div class="nw-prod"><div class="im" style="--col:#ffc61a"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 84h64M26 84V30h22v54M48 84V46h26v38M34 42h6M34 58h6M56 58h10M56 70h10"/></svg></div><b>Nuove costruzioni</b><span>Dal progetto</span></div>
+              <div class="nw-prod"><div class="im" style="--col:#ffc61a"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="12"/><path d="M50 18v10M50 72v10M18 50h10M72 50h10M27 27l7 7M66 66l7 7M73 27l-7 7M34 66l-7 7"/></svg></div><b>Efficienza energetica</b><span>Bonus e detrazioni</span></div>
+              <div class="nw-prod"><div class="im" style="--col:#ffc61a"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="22" width="56" height="60" rx="6"/><path d="M34 40h32M34 54h32M34 68h18"/></svg></div><b>Preventivo</b><span>Gratuito in 48 ore</span></div>
+            </div>
           </div>
         </div>
 
@@ -469,8 +623,8 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
 <section class="sec s-ink bp flip" id="cosa-trovi" style="--wc:var(--paper)">
   <div class="container">
     <div class="sec-head rv">
-      <span class="kicker">Cosa trovi</span>
-      <h2 class="h2">Il lavoro finito, <span class="mk">senza sorprese</span></h2>
+      <span class="kicker">Cosa ottieni</span>
+      <h2 class="h2">Tutto quello che ottieni <span class="mk">con il nuovo sito</span></h2>
       <p class="lede">Un sito fatto per farti trovare e per portarti richieste. Della parte tecnica ci occupiamo noi.</p>
     </div>
     <div class="bento">
@@ -507,16 +661,16 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
   <div class="container">
     <div class="panel rv">
       <div>
-        <span class="kicker">Controllo con la livella</span>
-        <h2 class="h2">Il tuo sito è ancora <span class="mk">in bolla?</span></h2>
-        <p class="sub">Spunta quello che riconosci nel tuo sito.</p>
+        <span class="kicker">Il test della livella</span>
+        <h2 class="h2">Il tuo sito è ancora in bolla? <span class="mk">La livella non mente.</span></h2>
+        <p class="sub">Spunta quello che riconosci. Nessuno ti giudica (i tuoi clienti, forse sì).</p>
         <div class="checks" id="checks">
-          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Dal telefono bisogna ingrandire con le dita</span></label>
-          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Si apre in più di tre secondi</span></label>
-          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Non lo aggiorni dal 2019 o prima</span></label>
-          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Menu, listino o catalogo sono file PDF</span></label>
-          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Manca un pulsante per chiamare o prenotare</span></label>
-          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Se cerco la tua attività su Google non compare</span></label>
+          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Sul telefono serve una lente d’ingrandimento</span></label>
+          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Si apre così piano che ti fai un caffè nell’attesa</span></label>
+          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Non lo tocchi dal 2019: ormai è un pezzo da museo</span></label>
+          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Listino e menu? Un PDF che nessuno riesce ad aprire</span></label>
+          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Il pulsante per chiamarti è introvabile, come un tesoro pirata</span></label>
+          <label class="chk"><input type="checkbox"><i class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span>Su Google ti trova solo tua madre</span></label>
         </div>
       </div>
       <div class="lvl-wrap">
@@ -547,38 +701,41 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
           </g>
         </svg>
         <div class="readout" aria-live="polite"><b><span id="rcount">0</span><small>/6</small></b><span id="rstatus">In bolla</span></div>
-        <p id="rtext">C’è qualcosa che vorresti cambiare? Spuntalo qui accanto.</p>
-        <a class="btn btn--primary btn--lg" href="#demo">Chiedi la demo gratuita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p id="rtext">Nessuna spunta? O hai un sito perfetto, o non hai guardato bene.</p>
+        <a class="btn btn--primary btn--lg" href="#demo">Raddrizza il mio sito <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SCHEDULE -->
+<!-- STEPS -->
 <section class="sec s-ink bp flip" id="lavori" style="--wc:var(--paper)">
   <div class="container">
     <div class="sec-head rv">
-      <span class="kicker">Cronoprogramma</span>
-      <h2 class="h2">Come si svolgono <span class="mk">i lavori</span></h2>
-      <p class="lede">Quattro fasi, senza gergo. Il confronto con la demo arriva prima di qualsiasi pagamento.</p>
+      <span class="kicker">Come funziona</span>
+      <h2 class="h2">Quattro passi, <span class="mk">e il sito è tuo</span></h2>
+      <p class="lede">Scorri la pagina: ogni passo si accende quando ci arrivi. Il confronto con la demo arriva prima di qualsiasi pagamento.</p>
     </div>
-    <div class="gantt rv" id="gantt">
-      <div class="gantt__head"><span></span><div class="gantt__axis"><i style="left:0">Oggi</i><i style="left:46%">Demo pronta</i><i style="left:100%">Sito online</i></div></div>
-      <div class="gantt__row">
-        <div class="gantt__txt"><b>1. Sopralluogo</b><p>Ci scrivi il link del sito e due righe sulla tua attività.</p></div>
-        <div class="gantt__track"><i class="bar" style="--s:0;--w:20;--r:0"></i></div>
+    <div class="tl" id="tl">
+      <div class="stp">
+        <span class="stp__ln"><i></i></span><span class="stp__n">1</span>
+        <div class="stp__t"><h3>Ci mandi il link</h3><p>Scrivici l’indirizzo del tuo sito e due righe sulla tua attività. Bastano un minuto e il modulo qui sotto.</p></div>
+        <div class="stp__v"><div class="v1"><div class="v1__bar"><span>www.iltuosito.it</span></div><div class="v1__send"><b>Invia</b></div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11.5L21 3l-6.500 18-3.200-7.300z"/></svg></div></div>
       </div>
-      <div class="gantt__row">
-        <div class="gantt__txt"><b>2. Demo della home</b><p>Ti mostriamo la nuova home, gratis e senza impegno.</p></div>
-        <div class="gantt__track"><i class="bar" style="--s:20;--w:26;--r:1"></i><i class="ms" style="--p:46;--r:1"></i><span class="mslabel" style="--p:46">Decidi tu</span></div>
+      <div class="stp">
+        <span class="stp__ln"><i></i></span><span class="stp__n">2</span>
+        <div class="stp__t"><h3>Ti mostriamo la demo</h3><p>In pochi giorni vedi come potrebbe diventare la tua home. È gratuita e non ti impegna.</p></div>
+        <div class="stp__v"><div class="v2"><i class="h"></i><i class="hero"></i><div class="row"><i></i><i></i><i></i></div><span class="v2__ok">Demo pronta</span></div></div>
       </div>
-      <div class="gantt__row">
-        <div class="gantt__txt"><b>3. Costruzione</b><p>Solo se la demo ti piace: realizziamo le altre pagine.</p></div>
-        <div class="gantt__track"><i class="bar opt" style="--s:46;--w:34;--r:2"></i></div>
+      <div class="stp">
+        <span class="stp__ln"><i></i></span><span class="stp__n">3</span>
+        <div class="stp__t"><h3>Decidi tu</h3><p>Se la demo ti piace, realizziamo il resto del sito. Se non fa per te, finisce qui e non paghi nulla.</p></div>
+        <div class="stp__v"><div class="v3"><div class="v3__btns"><b class="v3__yes">Mi piace</b><b class="v3__no">Non fa per me</b></div><div class="v3__note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.500 12.500l3 3 6-6.500" stroke="#04210f"/></svg>Scegli senza pressioni</div></div></div>
       </div>
-      <div class="gantt__row">
-        <div class="gantt__txt"><b>4. Consegna</b><p>Pubblichiamo, colleghiamo il dominio e ti spieghiamo come usarlo.</p></div>
-        <div class="gantt__track"><i class="bar" style="--s:80;--w:20;--r:3"></i></div>
+      <div class="stp">
+        <span class="stp__n">4</span>
+        <div class="stp__t"><h3>Il sito va online</h3><p>Lo pubblichiamo con il tuo indirizzo e ti spieghiamo come usarlo. Da quel momento lavora per te.</p></div>
+        <div class="stp__v"><div class="v4"><span class="ring"></span><span class="ring"></span><span class="ring"></span><div class="v4__chip"><i></i>www.iltuosito.it · online</div></div></div>
       </div>
     </div>
   </div>
@@ -611,14 +768,14 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
   <div class="container faq-wrap">
     <div class="sec-head rv">
       <span class="kicker">Domande frequenti</span>
-      <h2 class="h2">Prima di <span class="mk">scriverci</span></h2>
+      <h2 class="h2">Hai qualche dubbio? <span class="mk">Qui trovi le risposte</span></h2>
     </div>
     <div class="acc rv" id="acc">
       <div class="acc__item"><button class="acc__q" aria-expanded="false">La demo è davvero gratuita?<i></i></button><div class="acc__a"><div><p>Sì. Ricevi la proposta della home senza pagare e senza obblighi. Decidi dopo averla vista.</p></div></div></div>
       <div class="acc__item"><button class="acc__q" aria-expanded="false">Perdo il mio indirizzo web?<i></i></button><div class="acc__a"><div><p>No. L’indirizzo resta tuo e lo colleghiamo al nuovo sito senza interruzioni.</p></div></div></div>
       <div class="acc__item"><button class="acc__q" aria-expanded="false">Posso riusare testi e foto che ho già?<i></i></button><div class="acc__a"><div><p>Sì, li sistemiamo e li riusiamo. Se mancano, ti diciamo cosa serve e come procurarlo.</p></div></div></div>
       <div class="acc__item"><button class="acc__q" aria-expanded="false">Quanto tempo ci vuole?<i></i></button><div class="acc__a"><div><p>La demo arriva in pochi giorni. Per il sito completo dipende dalle pagine, ma te lo diciamo prima di iniziare.</p></div></div></div>
-      <div class="acc__item"><button class="acc__q" aria-expanded="false">Lavorate con ogni tipo di attività?<i></i></button><div class="acc__a"><div><p>Negozi, studi professionali, imprese, ristoranti, artigiani. Se hai clienti locali, possiamo aiutarti.</p></div></div></div>
+      <div class="acc__item"><button class="acc__q" aria-expanded="false">Lavorate con ogni tipo di attività?<i></i></button><div class="acc__a"><div><p>Sì, lavoriamo con tutte le attività. Ogni sito viene pensato attorno a quello che fai e ai clienti che vuoi raggiungere.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -657,7 +814,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
       <a class="logo" href="#top"><span class="logo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0a1420" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0z"/><path d="M2.5 16h19v3h-19zM12 8V5"/></svg></span><b>Ristruttura il tuo sito</b></a>
       <p>Sito dimostrativo: i dati inseriti non vengono inviati.</p>
     </div>
-    <nav aria-label="Link"><a href="#confronto">Il confronto</a><a href="#cosa-trovi">Cosa trovi</a><a href="#lavori">I lavori</a><a href="#prezzo">Prezzo</a><a href="#domande">Domande</a><a href="#demo">Demo gratuita</a></nav>
+    <nav aria-label="Link"><a href="#confronto">Prima e dopo</a><a href="#cosa-trovi">Cosa ottieni</a><a href="#lavori">Come funziona</a><a href="#prezzo">Prezzo</a><a href="#domande">Domande</a><a href="#demo">Demo gratuita</a></nav>
   </div>
 </footer>
 
@@ -687,8 +844,8 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
   (function(){
     const g=$('lvG'),bub=$('lvBub'),sl=$('lvSideL'),sr=$('lvSideR');
     const boxes=[...document.querySelectorAll('#checks input')];
-    const status=['In bolla','Quasi dritto','Quasi dritto','Fuori squadra','Fuori squadra','Da ristrutturare','Da ristrutturare'];
-    const texts=['C’è qualcosa che vorresti cambiare? Spuntalo qui accanto.','Una sola cosa, ma i clienti la notano.','Qualche difetto comincia a pesare.','Il sito inizia a pendere: è il momento di intervenire.','Il sito è fuori squadra e ti costa clienti.','Il sito è fuori squadra e ti costa clienti.','Così non regge più: va ristrutturato.'];
+    const status=['In bolla','Pende un po’','Pende un po’','Pende parecchio','Pende parecchio','Torre di Pisa','Torre di Pisa'];
+    const texts=['Nessuna spunta? O hai un sito perfetto, o non hai guardato bene.','Un solo difetto. Ma i clienti hanno un fiuto incredibile per queste cose.','Due difetti: i tuoi concorrenti ringraziano.','Tre difetti: ormai è arredamento vintage.','Quattro difetti: i clienti passano oltre senza nemmeno voltarsi.','Cinque difetti: pende come la Torre di Pisa, ma lei almeno fa il pienone di turisti.','Sei su sei: complimenti, è un record. Ora però chiamaci.'];
     let n=0,tilt=0,tv=0,bx=0,bv=0,raf=0,t0=performance.now();
     function paint(){
       g.setAttribute('transform','rotate('+tilt.toFixed(3)+' 300 150)');
@@ -789,6 +946,15 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
       return {reel,target};
     });
     const eur=document.createElement('span');eur.className='eur';eur.textContent='€';odo.appendChild(eur);
+    function fitCols(){
+      const cols=odo.querySelectorAll('.col');
+      digits.forEach((d,i)=>{
+        const t=document.createElement('span');t.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit';
+        t.textContent=d;odo.appendChild(t);const w=t.getBoundingClientRect().width;t.remove();
+        cols[i].style.width=(w+odo.clientHeight*.018)+'px';
+      });
+    }
+    fitCols();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitCols);addEventListener('resize',fitCols);
     if(reduce)return;
     const io=new IntersectionObserver(es=>es.forEach(e=>{
       if(!e.isIntersecting)return;io.disconnect();
@@ -798,6 +964,30 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 52p
       });
     }),{threshold:.55});
     io.observe(odo);
+  })();
+
+  /* steps timeline: the line fills as you scroll */
+  (function(){
+    const tl=$('tl'),steps=[...tl.querySelectorAll('.stp')];
+    let ticking=false;
+    function upd(){
+      ticking=false;
+      const vh=innerHeight,mark=vh*.62;
+      steps.forEach((st,i)=>{
+        const n=st.querySelector('.stp__n').getBoundingClientRect();
+        const cy=n.top+n.height/2;
+        st.classList.toggle('on',reduce||cy<mark);
+        const ln=st.querySelector('.stp__ln i');
+        if(ln){
+          const nxt=steps[i+1].querySelector('.stp__n').getBoundingClientRect();
+          const ny=nxt.top+nxt.height/2;
+          const p=reduce?1:clamp((mark-cy)/Math.max(1,ny-cy),0,1);
+          ln.style.height=(p*100)+'%';
+        }
+      });
+    }
+    function req(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
+    addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
   })();
 
   /* accordion */
