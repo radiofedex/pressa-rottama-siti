@@ -277,11 +277,11 @@ function init(opts){
   const K={r:PCp.r,rv:0,rt:PCp.r,th:PCp.th,thv:0,tht:PCp.th,L:2.2,Lv:0,Lt:2.2,pr:.03,wr:0,pt:0,wt:0,loaded:null};
   function profile(e,v,amax,vmax,tau){const vd=clamp(Math.sign(e)*Math.sqrt(2*amax*.75*Math.abs(e)),-vmax,vmax);return clamp((vd-v)/tau,-amax,amax)}
   function craneStep(dt){
-    const ar=profile(K.rt-K.r,K.rv,1.4,3.4,.4);K.rv+=ar*dt;K.r+=K.rv*dt;
-    const ath=profile(K.tht-K.th,K.thv,.34,.8,.5);K.thv+=ath*dt;K.th+=K.thv*dt;
+    const ar=profile(K.rt-K.r,K.rv,.7,2.6,.6);K.rv+=ar*dt;K.r+=K.rv*dt;
+    const ath=profile(K.tht-K.th,K.thv,.14,.5,.8);K.thv+=ath*dt;K.th+=K.thv*dt;
     const aL=profile(K.Lt-K.L,K.Lv,2.6,2.6,.3);const oldL=K.L;K.Lv+=aL*dt;K.L=Math.max(LC*.5,K.L+K.Lv*dt);
     const Ld=(K.L-oldL)/Math.max(dt,1e-4);
-    const Lp=K.L+(K.loaded?H0+PH/2:.35),aRad=ar-K.r*K.thv*K.thv,aTan=-K.r*ath,c=1.0;
+    const Lp=Math.max(3.4,K.L+(K.loaded?H0+PH/2:.35)),aRad=ar-K.r*K.thv*K.thv,aTan=-K.r*ath,c=1.4;
     K.wr+=(-(G/Lp)*Math.sin(K.pr)-(aRad/Lp)*Math.cos(K.pr)-2*(Ld/Lp)*K.wr-c*K.wr)*dt;K.pr=clamp(K.pr+K.wr*dt,-.25,.25);
     K.wt+=(-(G/Lp)*Math.sin(K.pt)-(aTan/Lp)*Math.cos(K.pt)-2*(Ld/Lp)*K.wt-c*K.wt)*dt;K.pt=clamp(K.pt+K.wt*dt,-.25,.25);
   }

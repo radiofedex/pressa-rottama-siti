@@ -169,6 +169,7 @@ svg{display:block;max-width:100%}
 
 /* new sites (modern) */
 .nw{background:#fff;color:#111}
+.cta-more{background:none;color:inherit}
 .nw-util{background:var(--c1);color:var(--c1t,#fff);text-align:center;font:600 calc(var(--u)*1.2)/1 var(--f-text);padding:calc(var(--u)*.85) 0;letter-spacing:.01em}
 .nw-nav{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*1.8) calc(var(--u)*4);border-bottom:1px solid rgba(0,0,0,.07)}
 .nw-brand{font:800 calc(var(--u)*2.7)/1 var(--f-display);letter-spacing:-.02em;display:flex;align-items:baseline;gap:calc(var(--u)*.6)}
@@ -446,7 +447,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 cal
   .h1{font-size:clamp(2.2rem,7vw,3.4rem)}
   .hero__inner{padding-block:24px 4px}
 }
-@media (max-width:380px){.nw{display:none}}
+@media (max-width:380px){.cta-more{display:none}}
 @media (max-width:360px){
   .nav__inner{gap:10px;grid-template-columns:minmax(0,1fr) auto}
   .logo{gap:8px}
@@ -515,7 +516,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:44px 0 cal
       <a href="#prezzo">Prezzo</a>
       <a href="#domande">Domande</a>
     </nav>
-    <a class="btn btn--primary btn--sm" href="#demo">Demo<span class="nw"> gratuita</span></a>
+    <a class="btn btn--primary btn--sm" href="#demo">Demo<span class="cta-more"> gratuita</span></a>
   </div>
 </header>
 
